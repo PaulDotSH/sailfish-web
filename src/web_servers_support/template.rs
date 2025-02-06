@@ -1,22 +1,22 @@
-use sailfish::TemplateOnce;
+use sailfish::TemplateSimple;
 
-/// Wrapper struct for TemplateOnce that allows us to have custom error messages and a better api for using the web frameworks
-pub struct TemplateWrapper<T: TemplateOnce> {
+/// Wrapper struct for TemplateSimple that allows us to have custom error messages and a better api for using the web frameworks
+pub struct TemplateWrapper<T: TemplateSimple> {
     pub(crate) template: T,
     pub(crate) custom_error_message: Option<String>,
 }
 
 impl<T> From<T> for TemplateWrapper<T>
     where
-        T: TemplateOnce,
+        T: TemplateSimple,
 {
     fn from(template: T) -> Self {
         TemplateWrapper { template, custom_error_message: None }
     }
 }
 
-impl<T: TemplateOnce> TemplateWrapper<T> {
-    /// Create an AxumTemplate from a TemplateOnce struct
+impl<T: TemplateSimple> TemplateWrapper<T> {
+    /// Create an AxumTemplate from a TemplateSimple struct
     pub fn from(template: T) -> Self {
         Self {
             template,

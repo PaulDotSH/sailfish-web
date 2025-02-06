@@ -1,9 +1,9 @@
 use rocket::Response;
 use rocket::response::content::RawHtml;
-use sailfish::TemplateOnce;
+use sailfish::TemplateSimple;
 use crate::web_servers_support::template::TemplateWrapper;
 
-impl<T: TemplateOnce> Into<RawHtml<String>> for TemplateWrapper<T> {
+impl<T: TemplateSimple> Into<RawHtml<String>> for TemplateWrapper<T> {
     fn into(self) -> RawHtml<String> {
         match self.template.render_once() {
             Ok(html) => RawHtml(html),

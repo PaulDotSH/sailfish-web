@@ -1,9 +1,9 @@
 use axum::{response::IntoResponse, routing::get, Router};
-use sailfish::TemplateOnce;
+use sailfish::TemplateSimple;
 use sailfish_web::web_servers_support::template::TemplateWrapper;
 use tokio::net::TcpListener;
 
-#[derive(TemplateOnce)]
+#[derive(TemplateSimple)]
 #[template(path = "test.stpl")]
 struct TestTemplate<'a> {
     s: &'a str,

@@ -4,7 +4,7 @@ Simple extension crate that enables a simpler api for web server crates and othe
 # Examples
 
 ```rust
-#[derive(TemplateOnce)]
+#[derive(TemplateSimple)]
 #[template(path = "test.stpl")]
 struct TestTemplate<'a> {
     s: &'a str,

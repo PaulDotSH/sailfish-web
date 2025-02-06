@@ -1,7 +1,7 @@
-use sailfish::TemplateOnce;
+use sailfish::TemplateSimple;
 use sailfish_web::web_servers_support::template::TemplateWrapper;
 use warp::Filter;
-#[derive(Debug, TemplateOnce)]
+#[derive(Debug, TemplateSimple)]
 #[template(path = "test.stpl")]
 struct TestTemplate<'a> {
     s: &'a str,

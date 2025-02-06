@@ -1,10 +1,10 @@
-use sailfish::TemplateOnce;
+use sailfish::TemplateSimple;
 use warp::http::StatusCode;
 use warp::hyper::Body;
 use warp::reply::Response;
 use crate::web_servers_support::template::TemplateWrapper;
 
-impl<T: TemplateOnce> TemplateWrapper<T> {
+impl<T: TemplateSimple> TemplateWrapper<T> {
     pub fn into_resp(self) -> Response {
         match self.template.render_once() {
             Ok(html) => Response::new(Body::from(html)),

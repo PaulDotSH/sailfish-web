@@ -1,4 +1,4 @@
-use sailfish::TemplateOnce;
+use sailfish::TemplateSimple;
 use axum::{
     http::StatusCode,
     response::{Html, IntoResponse, Response},
@@ -7,7 +7,7 @@ use crate::web_servers_support::template::TemplateWrapper;
 
 impl<T> IntoResponse for TemplateWrapper<T>
     where
-        T: TemplateOnce,
+        T: TemplateSimple,
 {
     fn into_response(self) -> Response {
         match self.template.render_once() {

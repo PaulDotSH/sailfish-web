@@ -1,12 +1,12 @@
 use rocket::get;
 use rocket::launch;
 use rocket::routes;
-use sailfish::TemplateOnce;
+use sailfish::TemplateSimple;
 use sailfish_web::web_servers_support::template::TemplateWrapper;
 use rocket::response::content::RawHtml;
 use rocket::Response;
 
-#[derive(TemplateOnce)]
+#[derive(TemplateSimple)]
 #[template(path = "test.stpl")]
 struct TestTemplate<'a> {
     s: &'a str,
