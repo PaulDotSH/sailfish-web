@@ -20,7 +20,7 @@ warp_support = ["warp"]
 option_result = []
 
 [dependencies]
-sailfish = "0.9.0"
-axum = { version = "0.7.5", optional = true }
-rocket = { version = "0.5.1", optional = true }
-warp = { version = "0.3.7", optional = true }
+sailfish = "0.11.9"
+axum = { version = "0.8.9", optional = true }
+rocket = { version = "0.5.4", optional = true }
+warp = { version = "0.4.4", optional = true }
